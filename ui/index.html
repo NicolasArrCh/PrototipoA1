@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTX 4050 Optimizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>RTX 4050 OPTIMIZER <span class="tag">HP VICTUS 15</span></h1>
+        <div class="status-indicator">
+          <span class="dot active"></span> SYSTEM CONNECTED
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="panel dashboard">
+          <h2 class="panel-title">TELEMETRY</h2>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>GPU TEMP</span>
+                <span class="value" id="val-gpu-temp">...</span>
+              </div>
+              <div class="chart-container" id="chart-gpu-temp"></div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>GPU LOAD</span>
+                <span class="value" id="val-gpu-load">...</span>
+              </div>
+              <div class="chart-container" id="chart-gpu-load"></div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>VRAM USAGE</span>
+                <span class="value" id="val-vram">... / 6 GB</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar" id="bar-vram" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <div class="metric-card mini">
+              <div class="metric-header">
+                <span>CORE FREQ</span>
+                <span class="value accent" id="val-core-clock">...</span>
+              </div>
+            </div>
+
+            <div class="metric-card mini">
+              <div class="metric-header">
+                <span>MEM FREQ</span>
+                <span class="value accent" id="val-mem-clock">...</span>
+              </div>
+            </div>
+
+            <div class="metric-card mini">
+              <div class="metric-header">
+                <span>POWER DRAW</span>
+                <span class="value" id="val-power">...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel controls">
+          <h2 class="panel-title">CONTROL PANEL</h2>
+          
+          <div class="control-group">
+            <div class="control-header">
+              <label for="core-clock">CORE CLOCK OFFSET (MHz)</label>
+              <input type="number" id="core-clock-input" class="num-input" value="0" />
+            </div>
+            <input type="range" id="core-clock" min="-500" max="500" value="0" class="slider" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="mem-clock">MEM CLOCK OFFSET (MHz)</label>
+              <input type="number" id="mem-clock-input" class="num-input" value="0" />
+            </div>
+            <input type="range" id="mem-clock" min="-1000" max="1500" value="0" class="slider" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="power-limit">POWER LIMIT (%)</label>
+              <input type="number" id="power-limit-input" class="num-input" value="100" />
+            </div>
+            <input type="range" id="power-limit" min="50" max="120" value="100" class="slider" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="temp-limit">TEMP LIMIT (°C)</label>
+              <input type="number" id="temp-limit-input" class="num-input" value="87" />
+            </div>
+            <input type="range" id="temp-limit" min="65" max="90" value="87" class="slider" />
+          </div>
+
+          <div class="action-bar">
+            <button class="btn-ghost" id="btn-restore">RESTORE DEFAULT</button>
+            <button class="btn-solid" id="btn-apply">APPLY CHANGES</button>
+          </div>
+        </section>
+
+        <section class="panel profiles">
+          <h2 class="panel-title">PROFILES</h2>
+          <div class="profile-list">
+            <button class="profile-card" data-profile="eco">
+              <div class="profile-name">ECO / SILENT</div>
+              <div class="profile-desc">Low power, max battery</div>
+            </button>
+            <button class="profile-card active" data-profile="balanced">
+              <div class="profile-name">BALANCED</div>
+              <div class="profile-desc">Default behavior</div>
+            </button>
+            <button class="profile-card" data-profile="max">
+              <div class="profile-name">MAX PERFORMANCE</div>
+              <div class="profile-desc">Aggressive OC & Cooling</div>
+            </button>
+          </div>
+          <div class="console-container">
+            <div class="console-header">SYSTEM TERMINAL</div>
+            <div class="console-output" id="console-output"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./main.js"></script>
+  </body>
+</html>
